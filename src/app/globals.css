@@ -1,26 +1,99 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --umk-blue: #2657a3;
+  --umk-blue-dark: #153366;
+  --umk-navy: #0d2246;
+  --umk-blue-light: #3b73c8;
+  --umk-gold: #f9be2c;
+  --umk-gold-dark: #d99b0e;
+  --umk-gold-soft: #fef5d6;
+  --umk-surface: #f4f7fc;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-umk-blue: var(--umk-blue);
+  --color-umk-blue-dark: var(--umk-blue-dark);
+  --color-umk-navy: var(--umk-navy);
+  --color-umk-blue-light: var(--umk-blue-light);
+  --color-umk-gold: var(--umk-gold);
+  --color-umk-gold-dark: var(--umk-gold-dark);
+  --color-umk-gold-soft: var(--umk-gold-soft);
+  --color-umk-surface: var(--umk-surface);
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Subtle architectural Menara-inspired geometric grid background */
+.umk-bg-pattern {
+  background-color: #f4f7fc;
+  background-image:
+    radial-gradient(circle at 12% 14%, rgba(38, 87, 163, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 88% 82%, rgba(249, 190, 44, 0.14) 0%, transparent 42%),
+    linear-gradient(rgba(38, 87, 163, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(38, 87, 163, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+}
+
+.umk-stage-pattern {
+  background-color: #0b1c3a;
+  background-image:
+    radial-gradient(circle at 50% 45%, rgba(38, 87, 163, 0.52) 0%, rgba(13, 34, 70, 0.85) 55%, #071226 100%),
+    radial-gradient(circle at 50% 0%, rgba(249, 190, 44, 0.18) 0%, transparent 45%);
+}
+
+/* Custom slim scrollbar for entries and results */
+.umk-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.umk-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.umk-scroll::-webkit-scrollbar-thumb {
+  background: rgba(38, 87, 163, 0.22);
+  border-radius: 9999px;
+}
+
+.umk-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(38, 87, 163, 0.4);
+}
+
+@keyframes modalPop {
+  0% {
+    opacity: 0;
+    transform: scale(0.88) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-modal-pop {
+  animation: modalPop 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes shimmerGold {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.umk-gold-shimmer {
+  background: linear-gradient(
+    110deg,
+    #f9be2c 0%,
+    #f9be2c 40%,
+    #ffe38e 50%,
+    #f9be2c 60%,
+    #e8a812 100%
+  );
+  background-size: 200% 100%;
+  animation: shimmerGold 4s linear infinite;
 }
