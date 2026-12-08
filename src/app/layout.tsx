@@ -42,10 +42,6 @@ export const metadata: Metadata = {
   title: "UMK Spin — Roda Undian Universitas Muria Kudus",
   description:
     "Aplikasi spinner roda undian acak tanpa database bertema resmi Universitas Muria Kudus (Dignity • Quality • Integrity). Cocok untuk doorprize, acara kampus, dan undian kelas.",
-  icons: {
-    icon: "/umk/lambang-umk.png",
-    apple: "/umk/lambang-umk.png",
-  },
 };
 
 export const viewport: Viewport = {
